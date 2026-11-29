@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "com.naver.mars-_-.examples.feature-tests",
+  "baseVersion": "1.0.160",
+  "patchId": "p0001",
+  "sequence": 1,
+  "repository": "mars-log/pulsia-plugin-releases",
+  "files": [
+    {
+      "path": "assets/patch-tester/added.json",
+      "size": 41,
+      "sha256": "f3219025f8364c685ce9487f80cdb28ac51a5fad99d4b744ac91d7b601c9903d",
+      "url": "https://github.com/mars-log/pulsia-plugin-releases/releases/download/com.naver.mars-_-.examples.feature-tests-1.0.160-p0001/file-001-f3219025f8364c68.json"
+    },
+    {
+      "path": "assets/patch-tester/receipt.json",
+      "size": 34,
+      "sha256": "ea65a5d6b797aa8b0f06688ac6eedb194acc1d60d0a1c7a6340501f2421c5f09",
+      "url": "https://github.com/mars-log/pulsia-plugin-releases/releases/download/com.naver.mars-_-.examples.feature-tests-1.0.160-p0001/file-002-ea65a5d6b797aa8b.json"
+    }
+  ]
+}
