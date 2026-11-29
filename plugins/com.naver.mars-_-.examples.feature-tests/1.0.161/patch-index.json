@@ -2,21 +2,27 @@
   "schemaVersion": 1,
   "pluginId": "com.naver.mars-_-.examples.feature-tests",
   "baseVersion": "1.0.161",
-  "patchId": "p0003",
-  "sequence": 3,
+  "patchId": "p0004",
+  "sequence": 4,
   "repository": "mars-log/pulsia-plugin-releases",
   "files": [
     {
       "path": "assets/patch-tester/added.json",
       "size": 1729,
-      "sha256": "ebf1f9ecdcf865f6946d3bbc197c1829d79903705f489dde2f415f7c0af658b5",
-      "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/729f32569a1fc5a3b09bcae8c6d6a4baeb6f28ec/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0003/file-001-ebf1f9ecdcf865f6.json"
+      "sha256": "7f073c4f4455361a6801bf6d2de1b9215f63ddf30ee2c075c8ae130ae7179938",
+      "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/81590c924ee94f193e037fe8d40e3ed75a800427/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0004/file-001-7f073c4f4455361a.json"
     },
     {
       "path": "assets/patch-tester/receipt.json",
       "size": 1722,
-      "sha256": "814a33c40232068cd3ec69c1337e7f7d4db34bd0a251668cd089842584b83f35",
-      "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/729f32569a1fc5a3b09bcae8c6d6a4baeb6f28ec/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0003/file-002-814a33c40232068c.json"
+      "sha256": "2216a4d57b2b33f6d11f5042072aa0c7a1941880a971690af2f4a268261e236b",
+      "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/81590c924ee94f193e037fe8d40e3ed75a800427/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0004/file-002-2216a4d57b2b33f6.json"
+    },
+    {
+      "path": "frontend/features/patch-tester/patch-tester.vue",
+      "size": 13382,
+      "sha256": "524b44789ee02da7c789e22e70687d572191015e7b977148b44b14c13e597001",
+      "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/81590c924ee94f193e037fe8d40e3ed75a800427/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0004/file-003-524b44789ee02da7.vue"
     }
   ],
   "history": [
@@ -61,6 +67,28 @@
           "size": 34,
           "sha256": "50b9550bcb6efc88271ddd2072956d24b62f48fbdc2146dd4c2638d8406d47f5",
           "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/64b18275d089b122d167d0638f3902befb425aff/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0002/file-002-50b9550bcb6efc88.json"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "pluginId": "com.naver.mars-_-.examples.feature-tests",
+      "baseVersion": "1.0.161",
+      "patchId": "p0003",
+      "sequence": 3,
+      "repository": "mars-log/pulsia-plugin-releases",
+      "files": [
+        {
+          "path": "assets/patch-tester/added.json",
+          "size": 1729,
+          "sha256": "ebf1f9ecdcf865f6946d3bbc197c1829d79903705f489dde2f415f7c0af658b5",
+          "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/729f32569a1fc5a3b09bcae8c6d6a4baeb6f28ec/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0003/file-001-ebf1f9ecdcf865f6.json"
+        },
+        {
+          "path": "assets/patch-tester/receipt.json",
+          "size": 1722,
+          "sha256": "814a33c40232068cd3ec69c1337e7f7d4db34bd0a251668cd089842584b83f35",
+          "url": "https://raw.githubusercontent.com/mars-log/pulsia-plugin-releases/729f32569a1fc5a3b09bcae8c6d6a4baeb6f28ec/plugins/com.naver.mars-_-.examples.feature-tests/1.0.161/files/p0003/file-002-814a33c40232068c.json"
         }
       ]
     }
