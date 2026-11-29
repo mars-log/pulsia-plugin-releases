@@ -1,0 +1,63 @@
+{
+  "message": "p0004 추가 실습 파일",
+  "patchId": "p0004",
+  "baseVersion": "1.0.161",
+  "checks": [
+    {
+      "order": 1,
+      "scenario": "정식 릴리즈 설치",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 2,
+      "scenario": "최신 패치 조회",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 3,
+      "scenario": "공개 파일 보기",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 4,
+      "scenario": "파일 다운로드",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 5,
+      "scenario": "파일 해시 검사",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 6,
+      "scenario": "설치 파일 교체",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 7,
+      "scenario": "플러그인 다시 시작",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    },
+    {
+      "order": 8,
+      "scenario": "이전 공개 이력 확인",
+      "plugin": "펄시아 기능 테스트",
+      "surface": "테스터 - 패치 실행",
+      "result": "확인할 항목"
+    }
+  ]
+}
