@@ -1,0 +1,98 @@
+.test-pack-shell:has(> .patch-tester) {
+  height: 100%;
+  min-height: 0;
+}
+.patch-tester {
+  --patch-plugins-width: 20%;
+  --patch-divider: var(--panel-chrome-border, color-mix(in srgb, var(--border) 40%, transparent));
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--patch-plugins-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+.patch-tester-plugins {
+  min-width: 0;
+  overflow: auto;
+  padding: 12px;
+  border-inline-end: 1px solid var(--patch-divider);
+  background: color-mix(in srgb, var(--bg-secondary) 42%, var(--bg-primary));
+}
+.patch-plugin-row {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--workbench-page-radius);
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+.patch-plugin-row:hover { background: var(--hover); }
+.patch-plugin-row[aria-pressed="true"] { background: var(--active); }
+.patch-plugin-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.patch-plugin-row small { color: var(--text-muted); }
+.patch-tester-plugin-separator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--patch-plugins-width);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.patch-tester-browser {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.patch-source-view { display:flex; flex-direction:column; min-width:0; min-height:100%; height:100%; color:var(--text); }
+.patch-tester-summary{display:flex;align-items:center;justify-content:space-between;flex:none;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--panel-chrome-border,color-mix(in srgb,var(--border) 40%,transparent))}
+.patch-tester-summary dl{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0}
+.patch-tester-summary dl>div{display:grid;gap:3px}
+.patch-tester-summary dt,.patch-muted,.patch-tester-summary small{color:var(--text-muted)}
+.patch-tester-summary dd{margin:0;font-weight:600}
+.patch-tester-summary svg{width:14px;height:14px;vertical-align:middle}
+.patch-tester-split{--patch-tree-width:33%;position:relative;display:grid;grid-template-columns:var(--patch-tree-width) minmax(0,1fr);flex:1;min-height:0}
+.patch-tester-tree-pane,.patch-tester-detail{min-width:0;min-height:0;overflow:auto;padding:12px}
+.patch-tester-tree-pane{background:color-mix(in srgb,var(--bg-secondary) 42%,var(--bg-primary));border-inline-end:1px solid var(--panel-chrome-border,color-mix(in srgb,var(--border) 40%,transparent))}
+.patch-tester-separator{position:absolute;inset-block:0;inset-inline-start:var(--patch-tree-width);transform:translateX(-50%);z-index:1}
+.patch-tester h2,.patch-tester h3,.patch-tester p{margin:0}
+.patch-tester h2{font-size:var(--workbench-page-body-font-size);margin-bottom:4px}
+.patch-tester h3{font-size:inherit}
+.patch-tester-tree-pane [role=tree]{margin-top:8px}
+.patch-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.patch-tester-section,.patch-tester-progress{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--panel-chrome-border,color-mix(in srgb,var(--border) 40%,transparent));margin-top:10px;overflow-wrap:anywhere}
+.patch-tester-section button{justify-self:start}
+.patch-install-path { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.patch-install-path code { min-width: 0; user-select: text; }
+.patch-install-path .btn { flex: none; display: grid; place-items: center; }
+.patch-install-path svg { width: 14px; height: 14px; }
+.patch-message{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 12px;padding:8px 10px;background:var(--bg-secondary)}
+.patch-tester-detail>.patch-message{margin:10px 0}
+.patch-progress-line{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.patch-progress-line progress{width:min(220px,100%);height:7px;border:0;border-radius:2px;overflow:hidden;accent-color:var(--accent);background:var(--bg-tertiary)}
+.patch-progress-line progress::-webkit-progress-bar{background:var(--bg-tertiary)}
+.patch-progress-line progress::-webkit-progress-value{background:var(--accent)}
+.patch-source-view{height:100%;word-break:break-word}
+.patch-source-editor{min-width:0;min-height:240px;flex:1}
+.patch-tester .theme-spinner,.patch-source-view .theme-spinner{display:inline-block;flex:none;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:patch-tester-spinner .7s linear infinite}
+@keyframes patch-tester-spinner{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.patch-tester .theme-spinner,.patch-source-view .theme-spinner{animation-duration:1.6s}}
+@container(max-width:700px) {
+  .patch-tester-plugins {
+    padding: 8px;
+  }
+}
+@container(max-width:540px){
+  .patch-tester-split{display:flex;flex-direction:column}
+  .patch-tester-tree-pane{max-height:32vh;flex:none;border-inline-end:0;border-bottom:1px solid var(--patch-divider)}
+  .patch-tester-detail{flex:1}
+  .patch-tester-separator{display:none}
+}

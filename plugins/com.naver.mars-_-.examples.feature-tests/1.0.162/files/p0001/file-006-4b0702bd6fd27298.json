@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "revision": "c6aa26685acdb01df7e7a35d1ef4300b1e4537225ff70375f535acb44d57e1ed",
+  "sourceEntrypoint": "frontend/main.js",
+  "files": [
+    {
+      "path": "frontend/patch-runtime/screen.js",
+      "sha256": "70125fd63d6e41d2a800ca4ea78c242c01c7876c5b96aadfff43e8affb10604c",
+      "size": 2324143
+    },
+    {
+      "path": "frontend/patch-runtime/screen.css",
+      "sha256": "47e9fd50c950eb00cd35970dee8f0b2b098227121bf0093aa43fce83f2e6a505",
+      "size": 142691
+    }
+  ]
+}
