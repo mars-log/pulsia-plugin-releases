@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "com.naver.mars-_-.ai.harness.app",
+  "baseVersion": "0.3.123",
+  "patchId": "p0001",
+  "sequence": 1,
+  "repository": "mars-log/pulsia-plugin-releases",
+  "files": [
+    {
+      "path": "frontend/harness/workflow/honeybee-workflow.vue",
+      "size": 63329,
+      "sha256": "5d3cfbaea254168e059fc45d8fa0ba17118e2ee456b6f926ffa3c38842b49e5c",
+      "url": "https://github.com/mars-log/pulsia-plugin-releases/releases/download/honeybee-0.3.123-p0001/file-001-5d3cfbaea254168e.vue"
+    }
+  ]
+}
