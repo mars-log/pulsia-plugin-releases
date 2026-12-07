@@ -31,25 +31,35 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { writeFile } from 'node:fs/promises'
+          import { existsSync } from 'node:fs'
           import { join } from 'node:path'
 
           const origin = new URL(process.env.MARS_AUTH_ORIGIN)
           if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) {
             throw new Error('MARS_AUTH_ORIGIN must be an HTTPS origin')
           }
-          const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL)
-          oidc.searchParams.set('audience', 'mars-auth-channel-export')
-          const issued = await fetch(oidc, {
-            headers: { Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN },
-            signal: AbortSignal.timeout(15000), redirect: 'error'
-          })
-          if (!issued.ok) throw new Error('GitHub OIDC HTTP ' + issued.status)
-          const { value } = await issued.json()
-          if (typeof value !== 'string' || !value) throw new Error('GitHub returned no OIDC token')
-          const result = await fetch(new URL('/api/pulsia/channels/v1/export', origin), {
-            headers: { Authorization: 'Bearer ' + value },
-            signal: AbortSignal.timeout(15000), redirect: 'error'
-          })
+          async function requestExport(audience) {
+            const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL)
+            oidc.searchParams.set('audience', audience)
+            const issued = await fetch(oidc, {
+              headers: { Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN },
+              signal: AbortSignal.timeout(15000), redirect: 'error'
+            })
+            if (!issued.ok) throw new Error('GitHub OIDC HTTP ' + issued.status)
+            const { value } = await issued.json()
+            if (typeof value !== 'string' || !value) throw new Error('GitHub returned no OIDC token')
+            return fetch(new URL('/api/pulsia/channels/v1/export', origin), {
+              headers: { Authorization: 'Bearer ' + value },
+              signal: AbortSignal.timeout(15000), redirect: 'error'
+            })
+          }
+
+          if (!existsSync('pulsia-channels.json')) {
+            const wrongAudience = await requestExport('mars-auth-channel-export-check')
+            if (wrongAudience.status !== 401) throw new Error('Unexpected status for wrong audience: ' + wrongAudience.status)
+            console.log('Wrong OIDC audience rejected (401)')
+          }
+          const result = await requestExport('mars-auth-channel-export')
           if (!result.ok) throw new Error('Channel export HTTP ' + result.status)
           await writeFile(join(process.env.RUNNER_TEMP, 'channel-export.json'), JSON.stringify(await result.json()))
           JS

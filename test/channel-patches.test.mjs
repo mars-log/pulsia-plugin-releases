@@ -13,7 +13,7 @@ function snapshot(revision = 1) {
   let channels = ['alpha', 'beta', 'gamma', 'delta'].map(name => ({
     channelId: 'com.example.' + name, title: name, state: 'active', revision: 1,
     publisher: { publisherId: 'com.example', kind: 'personal' }, ownerPublisherId: 'com.example',
-    pluginIds: [], repositories: [], summary: name.repeat(40)
+    pluginIds: [], repositories: [], summary: name.repeat(40), icon: null
   }))
   return { format: DIRECTORY_FORMAT, revision, channels }
 }
@@ -37,7 +37,10 @@ test('publishes complete initial files, then one changed channel and stable byte
   let root = await mkdtemp(join(tmpdir(), 'pulsia-channel-publication-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   let first = snapshot()
+  first.channels[0].icon = 'channels/com.example.alpha/icon.png'
   assert.equal(await generateChannelDirectory({ root, exported: first, now }), true)
+  assert.equal(JSON.parse(await readFile(join(root, 'pulsia-channels.json'), 'utf8')).channels[0].icon, null)
+  first.channels[0].icon = null
   let indexPath = join(root, 'channels/patches/index.json')
   let firstIndex = JSON.parse(await readFile(indexPath, 'utf8'))
   assert.deepEqual(firstIndex.patches, [])

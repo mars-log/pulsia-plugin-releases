@@ -22,7 +22,9 @@ export async function generateChannelDirectory({ root, exported, now }) {
     throw new Error('The current channel snapshot is invalid')
   }
   let index = await readJson(resolve(root, indexPath))
-  let publication = buildChannelPublication(previous, index, exported, now)
+  // Publish the default channel artwork until the directory publishes icon files with the snapshot.
+  let snapshot = { ...exported, channels: exported.channels.map(channel => ({ ...channel, icon: null })) }
+  let publication = buildChannelPublication(previous, index, snapshot, now)
   if (!publication) {
     return false
   }
