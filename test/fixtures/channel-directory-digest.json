@@ -1,0 +1,12 @@
+{
+  "input": {
+    "format": "pulsia-channel-directory-v1",
+    "revision": 8,
+    "generatedAt": "2026-12-07T06:00:00Z",
+    "channels": [
+      { "channelId": "com.example.z", "revision": 5, "title": "한빛 개발 도구", "repositories": ["example/z", "example/a"] },
+      { "channelId": "com.example.a", "title": "Cafe\u0301", "revision": 8 }
+    ]
+  },
+  "sha256": "d7da02304d92543b3735adc5b64a1812bbd1b1a58cf8bdb194cd2f4043a816e8"
+}

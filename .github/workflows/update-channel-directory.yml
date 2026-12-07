@@ -1,0 +1,69 @@
+name: Update channel directory
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: update-channel-directory
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify channel file generator
+        run: node --test test/channel-patches.test.mjs
+      - name: Request the public channel export with GitHub OIDC
+        env:
+          MARS_AUTH_ORIGIN: ${{ vars.MARS_AUTH_ORIGIN }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFile } from 'node:fs/promises'
+          import { join } from 'node:path'
+
+          const origin = new URL(process.env.MARS_AUTH_ORIGIN)
+          if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) {
+            throw new Error('MARS_AUTH_ORIGIN must be an HTTPS origin')
+          }
+          const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL)
+          oidc.searchParams.set('audience', 'mars-auth-channel-export')
+          const issued = await fetch(oidc, {
+            headers: { Authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN },
+            signal: AbortSignal.timeout(15000), redirect: 'error'
+          })
+          if (!issued.ok) throw new Error('GitHub OIDC HTTP ' + issued.status)
+          const { value } = await issued.json()
+          if (typeof value !== 'string' || !value) throw new Error('GitHub returned no OIDC token')
+          const result = await fetch(new URL('/api/pulsia/channels/v1/export', origin), {
+            headers: { Authorization: 'Bearer ' + value },
+            signal: AbortSignal.timeout(15000), redirect: 'error'
+          })
+          if (!result.ok) throw new Error('Channel export HTTP ' + result.status)
+          await writeFile(join(process.env.RUNNER_TEMP, 'channel-export.json'), JSON.stringify(await result.json()))
+          JS
+      - name: Generate channel files
+        run: node scripts/generate-channel-directory.mjs "$RUNNER_TEMP/channel-export.json"
+      - name: Commit changed channel files
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ ! -f pulsia-channels.json ]; then exit 1; fi
+          git add -- pulsia-channels.json channels/patches/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update plugin channel directory"
+          if git push origin HEAD:main; then exit 0; fi
+          git pull --rebase origin main
+          git push origin HEAD:main
